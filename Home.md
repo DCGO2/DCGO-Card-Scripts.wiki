@@ -11,7 +11,7 @@ This project contains all the scripts required to edit/create cards for the DCGO
 ## Organization of Repo
 This Repo will contain 2 main folders Card Effects and Scripts.
 
-### Card Effects
+### [Card Effects](https://github.com/DCGO2/DCGO-Card-Scripts/wiki/Card Effects)
 * Contains all card effect script
 * These are organized by Set #, followed by Color
 > * Color is ALWAYS represented by the left most color on a given card, in the case of multi-colored cards
