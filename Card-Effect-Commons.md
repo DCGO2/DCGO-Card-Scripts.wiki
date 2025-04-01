@@ -1,15 +1,51 @@
 Card Effect Commons contains many commonly used functions and classes for card effects. This class will be the most used class when creating card effects.
 
-## Can Use Effects
+# Can Use Effects
 
-## Give Effect
+# Give Effect
+These classes/functions are meant to give an effect to a player/permanent (stack). There are commonly given effects or custom effects. 
+* These are NOT for status changes like DP reduction, Security Attack changes. But for entire effects like "Give opponents digimon '[On Deletion] Lose 1 memory.'".
+* These are NOT for lasting effects, these are meant for effects that DO expire.
 
-## Keyword Effects
+## Give Custom Effect
+    public static void AddEffectToPermanent(Permanent targetPermanent, EffectDuration effectDuration, CardSource card, ICardEffect cardEffect, EffectTiming timing)
+    public static void AddEffectToPlayer(EffectDuration effectDuration, CardSource card, ICardEffect cardEffect, EffectTiming timing, Func<EffectTiming, ICardEffect> getCardEffect = null)
 
-## Min/Max DP/Cost/Level
+These functions give a custom effect to a specific permanent or a blanket effect to a player. 
+
+* AddEffectToPermanent (Gives effect to specified permanent)
+> * targetPermanent - permanent selected to gain effect
+> * effectDuration - an enum value indicating the duration the effect should maintain
+> * card - reference to the card this effect came from
+> * cardEffect - reference to the specific effect this given effect is granted from
+> * timing - the timing of the given effect
+
+* AddEffectToPlayer(Gives effect to specified player)
+> * effectDuration - an enum value indicating the duration the effect should maintain
+> * card - used to target the owner of the card
+> * cardEffect - reference to the specific effect this given effect is granted from
+> * timing - the timing of the given effect
+> * getCardEffect - customizable specifics on what the effect does, OPTIONAL
+
+## Give Effect To Player
+Some commonly used effects to give to a player:
+    public static IEnumerator GainCanNotReturnToDeckPlayerEffect(
+    Func<Permanent, bool> permanentCondition,
+    Func<ICardEffect, bool> cardEffectCondition,
+    EffectDuration effectDuration,
+    ICardEffect activateClass,
+    string effectName)
+> * permanentCondition - conditions that need met for permanent to gain the effect
+> * cardEffectCondition - conditions for the effect used against the permanent
+> * effectDuration - enum indicating how long the effect lasts
+> * activateClass - reference to the effect that gave it this function
+> * effectName - name for the effect (used in log UI)
+# Keyword Effects
+
+# Min/Max DP/Cost/Level
 These classes are used to get the cards that meet the min/max requirements for DP/Cost/Level for certain effects.
 
-### Cost
+## Cost
     public static bool IsMaxCost(Permanent permanent, Player owner, bool IsDigimonOnly)
 
 * used to check if the permanent has the highest play cost on owners field
@@ -25,7 +61,7 @@ These classes are used to get the cards that meet the min/max requirements for D
 > * IsDigimonOnly = determines if tamers will be checked as well
 > * condition = a permanent specific condition, OPTIONAL
 
-### DP
+## DP
     public static bool IsMaxDP(Permanent permanent, Player owner, Func<Permanent, bool> permanentCondition)
 
 * used to check if the permanent has the highest DP on owners field
@@ -40,7 +76,7 @@ These classes are used to get the cards that meet the min/max requirements for D
 > * owner = the player which board is being checked
 > * condition = a permanent specific condition, OPTIONAL
 
-### Level
+## Level
     public static bool IsMaxLevel(Permanent permanent, Player owner)
     public static bool IsMinLevel(Permanent permanent, Player owner)
 
@@ -52,7 +88,7 @@ These classes are used to get the cards that meet the min/max requirements for D
 * used to check if the permanent is the lowest level on the field
 > * permanent = the permanent (stack) being checked
 
-## Other
+# Other
 These classes are general functions used in various situations the main ones you may need to know about are:
 * GameContextDetermination
 * GetFromHashtable
