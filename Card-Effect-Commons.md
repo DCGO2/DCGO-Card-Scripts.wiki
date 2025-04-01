@@ -82,6 +82,143 @@ Some commonly used effects to give to a player:
 > * activateClass - reference to the effect that gave it this function
 > * effectName - name for the effect (used in log UI)
 
+    public static IEnumerator GainCanNotReturnToHandPlayerEffect(
+    Func<Permanent, bool> permanentCondition, 
+    Func<ICardEffect, bool> cardEffectCondition, 
+    EffectDuration effectDuration, 
+    ICardEffect activateClass, 
+    string effectName)
+
+> * permanentCondition - conditions that need met for permanent to gain the effect
+> * cardEffectCondition - conditions for the effect used against the permanent
+> * effectDuration - enum indicating how long the effect lasts
+> * activateClass - reference to the effect that gave it this function
+> * effectName - name for the effect (used in log UI)
+
+    public static IEnumerator GainCanNotSuspendPlayerEffect(
+    Func<Permanent, bool> permanentCondition, 
+    EffectDuration effectDuration, 
+    ICardEffect activateClass, 
+    bool isOnlyActivePhase, 
+    string effectName)
+
+> * permanentCondition - conditions that need met for permanent to gain the effect
+> * effectDuration - enum indicating how long the effect lasts
+> * activateClass - reference to the effect that gave it this function
+> * isOnlyActivePhase - whether or not it only works in the Active Phase
+> * effectName - name for the effect (used in log UI)
+
+    public static IEnumerator GainCanNotUnsuspendPlayerEffect(
+    Func<Permanent, bool> permanentCondition, 
+    EffectDuration effectDuration, 
+    ICardEffect activateClass, 
+    bool isOnlyActivePhase, 
+    string effectName)
+
+> * permanentCondition - conditions that need met for permanent to gain the effect
+> * effectDuration - enum indicating how long the effect lasts
+> * activateClass - reference to the effect that gave it this function
+> * isOnlyActivePhase - whether or not it only works in the Active Phase
+> * effectName - name for the effect (used in log UI)
+
+    public static IEnumerator ChangeSecurityDigimonCardDPPlayerEffect(
+    Func<CardSource, bool> cardCondition, 
+    int changeValue, 
+    EffectDuration effectDuration, 
+    ICardEffect activateClass)
+
+> * cardCondition - conditions that need met for security card to be DP reduced
+> * changeValue - amount of DP to change
+> * effectDuration - enum indicating how long the effect lasts
+> * activateClass - reference to the effect that gave it this function
+
+    public static Func<EffectTiming, ICardEffect> ChangeDigivolutionCostPlayerEffect(
+    Func<Permanent, bool> permanentCondition,
+    Func<CardSource, bool> cardCondition,
+    Func<SelectCardEffect.Root, bool> rootCondition,
+    int changeValue,
+    bool setFixedCost,
+    ICardEffect activateClass)
+
+> * permanentCondition - conditions that need met for permanent to digivolve on
+> * cardCondition - conditions that need met for card to digivolve into
+> * rootCondition - conditions that need met for the root location of the digivolution (hand, trash, deck)
+> * changeValue - cost of digivolution
+> * setFixedCost - is digivolution cost fixed
+> * activateClass - reference to the effect that gave it this function
+
+    public static IEnumerator ChangeDigimonDPPlayerEffect(
+    Func<Permanent, bool> permanentCondition, 
+    int changeValue, 
+    EffectDuration effectDuration, 
+    ICardEffect activateClass)
+
+> * permanentCondition - conditions that need met for permanent change DP
+> * changeValue - value of DP change
+> * effectDuration - enum indicating how long the effect lasts
+> * activateClass - reference to the effect that gave it this function
+
+    public static IEnumerator ChangePlayCostPlayerEffect(
+    Func<Permanent, bool> permanentCondition,
+    int changeValue,
+    bool setFixedCost,
+    EffectDuration effectDuration,
+    ICardEffect activateClass)
+
+> * permanentCondition - conditions that need met for permanent change DP
+> * changeValue - value of play cost change
+> * setFixedCost - is cost fixed
+> * effectDuration - enum indicating how long the effect lasts
+> * activateClass - reference to the effect that gave it this function
+
+    public static IEnumerator ChangeDigimonSAttackPlayerEffect(
+    Func<Permanent, bool> permanentCondition, 
+    int changeValue, 
+    EffectDuration effectDuration, 
+    ICardEffect activateClass)
+
+> * permanentCondition - conditions that need met for permanent change Security Attack
+> * changeValue - value of security attack change
+> * effectDuration - enum indicating how long the effect lasts
+> * activateClass - reference to the effect that gave it this function
+
+    public static IEnumerator InvertDigimonSAttackPlayerEffect(
+    Func<Permanent, bool> permanentCondition,
+    int changeValue,
+    EffectDuration effectDuration,
+    ICardEffect activateClass)
+
+> * permanentCondition - conditions that need met for permanent change Security Attack
+> * changeValue - value of security attack invert change
+> * effectDuration - enum indicating how long the effect lasts
+> * activateClass - reference to the effect that gave it this function
+
+    public static Func<EffectTiming, ICardEffect> GainIgnoreDigivolutionRequirementPlayerEffect(
+    Func<Permanent, bool> permanentCondition, 
+    Func<CardSource, bool> cardCondition, 
+    bool ignoreDigivolutionRequirement, 
+    int digivolutionCost, 
+    ICardEffect activateClass)
+
+> * permanentCondition - conditions that need met for permanent to digivolve on
+> * cardCondition - conditions that need met for card to digivolve into
+> * ignoreDigivolutionRequirement - should digivolution requirements be ignored
+> * digivolutionCost - cost of digivolution
+> * activateClass - reference to the effect that gave it this function
+
+    public static IEnumerator GainImmuneFromDPMinusPlayerEffect(
+    Func<Permanent, bool> permanentCondition, 
+    Func<ICardEffect, bool> cardEffectCondition, 
+    EffectDuration effectDuration, 
+    ICardEffect activateClass, 
+    string effectName)
+
+> * permanentCondition - conditions that need met for permanent to gain effect
+> * cardCondition - conditions that need met for card to gain effect
+> * effectDuration - enum indicating how long the effect lasts
+> * activateClass - reference to the effect that gave it this function
+> * effectName - name for the effect (used in log UI)
+
 # Keyword Effects
 
 # Min/Max DP/Cost/Level
