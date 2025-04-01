@@ -219,6 +219,219 @@ Some commonly used effects to give to a player:
 > * activateClass - reference to the effect that gave it this function
 > * effectName - name for the effect (used in log UI)
 
+## Give Effect To Permanent
+Some commonly used effects to give to a specific Permanent (stack):
+
+    public static IEnumerator GainCanNotReturnToDeck(
+    Permanent targetPermanent, 
+    Func<ICardEffect, bool> cardEffectCondition, 
+    EffectDuration effectDuration, 
+    ICardEffect activateClass, 
+    string effectName)
+
+> * targetPermanent - reference to the affected permanent
+> * cardEffectCondition - conditions for the effect used against the permanent
+> * effectDuration - enum indicating how long the effect lasts
+> * activateClass - reference to the effect that gave it this function
+> * effectName - name for the effect (used in log UI)
+
+    public static IEnumerator GainCanNotAttack(
+    Permanent targetPermanent,
+    Func<Permanent, bool> defenderCondition,
+    EffectDuration effectDuration,
+    ICardEffect activateClass,
+    string effectName)
+
+> * targetPermanent - reference to the affected permanent
+> * defenderCondition - conditions that need to be met for the defending permanent
+> * effectDuration - enum indicating how long the effect lasts
+> * activateClass - reference to the effect that gave it this function
+> * effectName - name for the effect (used in log UI)
+
+    public static IEnumerator GainCanNotBeAttacked(
+    Permanent targetPermanent,
+    Func<Permanent, bool> attackerCondition,
+    EffectDuration effectDuration,
+    ICardEffect activateClass,
+    string effectName)
+
+> * targetPermanent - reference to the affected permanent
+> * attackerCondition - conditions that need to be met for the attacking permanent
+> * effectDuration - enum indicating how long the effect lasts
+> * activateClass - reference to the effect that gave it this function
+> * effectName - name for the effect (used in log UI)
+
+    public static IEnumerator GainCanNotBeBlocked(
+    Permanent targetPermanent,
+    Func<Permanent, bool> defenderCondition,
+    EffectDuration effectDuration,
+    ICardEffect activateClass,
+    string effectName)
+
+> * targetPermanent - reference to the affected permanent
+> * defenderCondition - conditions for the defending permanent
+> * effectDuration - enum indicating how long the effect lasts
+> * activateClass - reference to the effect that gave it this function
+> * effectName - name for the effect (used in log UI)
+
+    public static IEnumerator GainCanNotBeDeletedByBattle(
+    Permanent targetPermanent, 
+    Func<Permanent, Permanent, Permanent, CardSource, bool> canNotBeDestroyedByBattleCondition, 
+    EffectDuration effectDuration, 
+    ICardEffect activateClass, 
+    string effectName)
+
+> * targetPermanent - reference to the affected permanent
+> * canNotBeDestroyedByBattleCondition - conditions for the battle determining if the permanent can be deleted
+> * effectDuration - enum indicating how long the effect lasts
+> * activateClass - reference to the effect that gave it this function
+> * effectName - name for the effect (used in log UI)
+
+    public static IEnumerator GainCanNotBeDeletedByEffect(
+    Permanent targetPermanent, 
+    Func<ICardEffect, bool> cardEffectCondition, 
+    EffectDuration effectDuration, 
+    ICardEffect activateClass, 
+    string effectName)
+
+> * targetPermanent - reference to the affected permanent
+> * canNotBeDestroyedByBattleCondition - conditions for the battle determining if the permanent can be deleted
+> * effectDuration - enum indicating how long the effect lasts
+> * activateClass - reference to the effect that gave it this function
+> * effectName - name for the effect (used in log UI)
+
+    public static IEnumerator GainCanNotBlock(
+    Permanent targetPermanent, 
+    Func<Permanent, bool> attackerCondition, 
+    EffectDuration effectDuration, 
+    ICardEffect activateClass, 
+    string effectName)
+
+> * targetPermanent - reference to the affected permanent
+> * attackerCondition - conditions for the attacking permanent
+> * effectDuration - enum indicating how long the effect lasts
+> * activateClass - reference to the effect that gave it this function
+> * effectName - name for the effect (used in log UI)
+
+    public static IEnumerator GainCanNotReturnToHand(
+    Permanent targetPermanent, 
+    Func<ICardEffect, bool> cardEffectCondition, 
+    EffectDuration effectDuration, 
+    ICardEffect activateClass, 
+    string effectName)
+
+> * targetPermanent - reference to the affected permanent
+> * cardEffectCondition - conditions for the effect used against the permanent
+> * effectDuration - enum indicating how long the effect lasts
+> * activateClass - reference to the effect that gave it this function
+> * effectName - name for the effect (used in log UI)
+
+    public static IEnumerator GainCantUnsuspendNextActivePhase(
+    Permanent targetPermanent, 
+    ICardEffect activateClass)
+
+> * targetPermanent - reference to the affected permanent
+> * activateClass - reference to the effect that gave it this function
+
+    public static IEnumerator GainCantUnsuspendUntilOpponentTurnEnd(
+    Permanent targetPermanent, 
+    ICardEffect activateClass)
+
+> * targetPermanent - reference to the affected permanent
+> * activateClass - reference to the effect that gave it this function
+
+    public static IEnumerator GainCanNotUnsuspend(
+    Permanent targetPermanent, 
+    EffectDuration effectDuration, 
+    ICardEffect activateClass, 
+    Func<bool> condition, 
+    string effectName)
+
+> * targetPermanent - reference to the affected permanent
+> * effectDuration - enum indicating how long the effect lasts
+> * activateClass - reference to the effect that gave it this function
+> * condition - conditions to be met in order to not unsuspend
+> * effectName - name for the effect (used in log UI)
+
+    public static IEnumerator ChangeDigimonDP(
+    Permanent targetPermanent, 
+    int changeValue, 
+    EffectDuration effectDuration, 
+    ICardEffect activateClass)
+
+> * targetPermanent - reference to the affected permanent
+> * changeValue - value of DP change
+> * effectDuration - enum indicating how long the effect lasts
+> * activateClass - reference to the effect that gave it this function
+
+    public static IEnumerator ChangeDigimonLinkMax(
+    Permanent targetPermanent, 
+    int changeValue, 
+    EffectDuration effectDuration, 
+    ICardEffect activateClass)
+
+> * targetPermanent - reference to the affected permanent
+> * changeValue - value of link max change
+> * effectDuration - enum indicating how long the effect lasts
+> * activateClass - reference to the effect that gave it this function
+
+    public static IEnumerator ChangeBaseDigimonDP(
+    Permanent targetPermanent, 
+    int changeValue, 
+    EffectDuration effectDuration, 
+    ICardEffect activateClass)
+
+> * targetPermanent - reference to the affected permanent
+> * changeValue - value of DP change
+> * effectDuration - enum indicating how long the effect lasts
+> * activateClass - reference to the effect that gave it this function
+
+    public static IEnumerator ChangeDigimonSAttack(
+    Permanent targetPermanent,  
+    int changeValue, 
+    EffectDuration effectDuration, 
+    ICardEffect activateClass)
+
+> * targetPermanent - reference to the affected permanent
+> * changeValue - value of security attack change
+> * effectDuration - enum indicating how long the effect lasts
+> * activateClass - reference to the effect that gave it this function
+
+    public static IEnumerator InverteDigimonSAttack(
+    Permanent targetPermanent,  
+    int changeValue,
+    EffectDuration effectDuration,
+    ICardEffect activateClass)
+
+> * targetPermanent - reference to the affected permanent
+> * changeValue - value of security attack invert change
+> * effectDuration - enum indicating how long the effect lasts
+> * activateClass - reference to the effect that gave it this function
+
+    public static IEnumerator GainImmuneFromDPMinus(
+    Permanent targetPermanent,  
+    Func<ICardEffect, bool> cardEffectCondition, 
+    EffectDuration effectDuration, 
+    ICardEffect activateClass, 
+    string effectName)
+
+> * targetPermanent - reference to the affected permanent
+> * cardEffectCondition- conditions that need met for the card effect used
+> * effectDuration - enum indicating how long the effect lasts
+> * activateClass - reference to the effect that gave it this function
+> * effectName - name for the effect (used in log UI)
+
+    public static IEnumerator BecomeDigimonThatCantDigivolve(
+    Permanent targetPermanent, 
+    int DP, 
+    EffectDuration effectDuration, 
+    ICardEffect activateClass)
+
+> * targetPermanent - reference to the affected permanent
+> * DP - Base DP of newly created Digimon
+> * effectDuration - enum indicating how long the effect lasts
+> * activateClass - reference to the effect that gave it this function
+
 # Keyword Effects
 
 # Min/Max DP/Cost/Level
