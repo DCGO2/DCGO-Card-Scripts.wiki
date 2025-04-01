@@ -43,6 +43,45 @@ Some commonly used effects to give to a player:
 > * activateClass - reference to the effect that gave it this function
 > * effectName - name for the effect (used in log UI)
 
+    public static IEnumerator GainCanNotAttackPlayerEffect(
+    Func<Permanent, bool> attackerCondition, 
+    Func<Permanent, bool> defenderCondition, 
+    EffectDuration effectDuration, 
+    ICardEffect activateClass, 
+    string effectName)
+
+> * attackerCondition - conditions that need to be met for attacking permanent
+> * defenderCondition - conditions that need to be met for the defending permanent
+> * effectDuration - enum indicating how long the effect lasts
+> * activateClass - reference to the effect that gave it this function
+> * effectName - name for the effect (used in log UI)
+
+    public static IEnumerator GainCanNotBeDeletedPlayerEffect(
+    Func<Permanent, bool> permanentCondition, 
+    Func<Permanent, Permanent, Permanent, CardSource, bool> canNotBeDestroyedByBattleCondition, 
+    EffectDuration effectDuration, 
+    ICardEffect activateClass, 
+    string effectName)
+
+> * permanentCondition - conditions that need met for permanent to gain the effect
+> * canNotBeDestroyedByBattleCondition - conditions for the battle determining if the permanent can be deleted
+> * effectDuration - enum indicating how long the effect lasts
+> * activateClass - reference to the effect that gave it this function
+> * effectName - name for the effect (used in log UI)
+
+    public static IEnumerator GainCanNotBlockPlayerEffect(
+    Func<Permanent, bool> attackerCondition,
+    Func<Permanent, bool> defenderCondition,
+    EffectDuration effectDuration,
+    ICardEffect activateClass,
+    string effectName)
+
+> * attackerCondition - conditions for the attacking permanent
+> * defenderCondition - conditions for the defending permanent
+> * effectDuration - enum indicating how long the effect lasts
+> * activateClass - reference to the effect that gave it this function
+> * effectName - name for the effect (used in log UI)
+
 # Keyword Effects
 
 # Min/Max DP/Cost/Level
