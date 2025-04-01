@@ -82,7 +82,7 @@ These timing if statements indicate a unique effect on the card, this includes e
 
     }
 
-##Activate Class
+## Activate Class
 Most commonly used effect class (there are others). Indicates and activated effect.
 * SetUpICardEffect initializes the effect for use, parameters are as follows
 > * String: Effect Name - short hand name for effect
