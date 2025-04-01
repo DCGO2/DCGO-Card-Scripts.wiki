@@ -29,17 +29,20 @@ These functions give a custom effect to a specific permanent or a blanket effect
 
 ## Give Effect To Player
 Some commonly used effects to give to a player:
+
     public static IEnumerator GainCanNotReturnToDeckPlayerEffect(
     Func<Permanent, bool> permanentCondition,
     Func<ICardEffect, bool> cardEffectCondition,
     EffectDuration effectDuration,
     ICardEffect activateClass,
     string effectName)
+
 > * permanentCondition - conditions that need met for permanent to gain the effect
 > * cardEffectCondition - conditions for the effect used against the permanent
 > * effectDuration - enum indicating how long the effect lasts
 > * activateClass - reference to the effect that gave it this function
 > * effectName - name for the effect (used in log UI)
+
 # Keyword Effects
 
 # Min/Max DP/Cost/Level
