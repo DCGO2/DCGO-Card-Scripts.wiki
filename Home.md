@@ -5,7 +5,7 @@ This project contains all the scripts required to edit/create cards for the DCGO
 * Create a new branch for your work on a particular card
 > * Be sure to use the card ID in the branch name (ex. BT20-001)
 * Work on your card, whether that be a bug fix or creating a whole new card
-* Upon completion create a PR to the main branch for review
+* Upon completion create a PR to the main branch or set branch depending on work, for review
 > * All PRs must be reviewed by a DCGO dev before being merged
 
 ## Organization of Repo
