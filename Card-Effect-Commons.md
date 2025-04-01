@@ -3,28 +3,24 @@ Card Effect Commons contains many commonly used functions and classes for card e
 # Can Use Effects
 Commonly used functions to determine if certain effects can be used. Most of these return True/False if the parameters meet the appropriate conditions to carry out the effect. These  effects are used most of the time within the CanUseCondition functions of card effects:
 
+    public static bool CanActivateSuspendCostEffect(CardSource card, bool includeBreeding = false)
+    public static bool CanActivatePermanentSuspendCostEffect(Permanent permanent, bool includeBreeding = false)
+
 * Can Suspend for cost functions:
 > * card - reference to the card attempting to suspend (used on individual card effects to check if they can be suspended themselves)
 > * permanent - reference to the permanent attempting to be suspended (used when target is not the card using the effect)
 > * includeBreeding - determines if the breeding area should be included in the functions conditions
 
-    public static bool CanActivateSuspendCostEffect(CardSource card, bool includeBreeding = false)
-    public static bool CanActivatePermanentSuspendCostEffect(Permanent permanent, bool includeBreeding = false)
-
-* Can Unsuspend for cost functions:
-
     public static bool CanUnsuspend(Permanent permanent)
 
+* Can Unsuspend for cost functions:
 > * permanent - reference to the permanent attempting to be unsuspended
-
-* Can Ignore Security battle:
 
     public static bool CanUseIgnoreBattle(Hashtable hashtable, CardSource card)
 
+* Can Ignore Security battle:
 > * hashtable - contains information about the security card
 > * card - reference to the card attempting to use this function
-
-* Was a card meeting conditions added as a digivolution source
 
     public static bool CanTriggerOnAddDigivolutionCard(
     Hashtable hashtable, 
@@ -32,16 +28,16 @@ Commonly used functions to determine if certain effects can be used. Most of the
     Func<ICardEffect, bool> cardEffectCondition, 
     Func<CardSource, bool> cardCondition)
 
+* Was a card meeting conditions added as a digivolution source
 > * hashtable - contains information about the card added as a source (card added, card added to, effect used)
 > * permanentCondition - conditions that need to be met for the permanent of the added source
 > * cardEffectCondition - conditions that need to be met for the effect used to add the source
 > * cardCondition - conditions that need to be met for the card that was added
 
-* Can Trigger When Attacking effect functions:
-
     public static bool CanTriggerOnAttack(Hashtable hashtable, CardSource card)
     public static bool CanTriggerOnPermanentAttack(Hashtable hashtable, Func<Permanent, bool> permanentCondition)
 
+* Can Trigger When Attacking effect functions:
 > * hashtable - contains information about the attack (attacking permanent, defending permanent)
 > * card - reference to the card itself that is attacking
 > * permanentConditions - conditions that need to be met for the attacking permanent
