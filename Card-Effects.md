@@ -99,9 +99,9 @@ Most commonly used effect class (there are others). Indicates and activated effe
 * Adds the ActivateClass to the cardEffects list to be returned
 
 `
-ActivateClass activateClass = new ActivateClass();
-activateClass.SetUpICardEffect("", CanUseCondition, card);
-activateClass.SetUpActivateClass(CanActivateCondition, ActivateCoroutine, -1, true, EffectDiscription());
-cardEffects.Add(activateClass);
+    ActivateClass activateClass = new ActivateClass();
+    activateClass.SetUpICardEffect("", CanUseCondition, card);
+    activateClass.SetUpActivateClass(CanActivateCondition, ActivateCoroutine, -1, true, EffectDiscription());
+    cardEffects.Add(activateClass);
 `
     
