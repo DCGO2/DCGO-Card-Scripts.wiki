@@ -3,10 +3,11 @@ Card Effect Commons contains many commonly used functions and classes for card e
 # Can Use Effects
 Commonly used functions to determine if certain effects can be used. Most of these return True/False if the parameters meet the appropriate conditions to carry out the effect. These  effects are used most of the time within the CanUseCondition functions of card effects:
 
+### Can Suspend for cost functions:
+
     public static bool CanActivateSuspendCostEffect(CardSource card, bool includeBreeding = false)
     public static bool CanActivatePermanentSuspendCostEffect(Permanent permanent, bool includeBreeding = false)
 
-* Can Suspend for cost functions:
 > * card - reference to the card attempting to suspend (used on individual card effects to check if they can be suspended themselves)
 > * permanent - reference to the permanent attempting to be suspended (used when target is not the card using the effect)
 > * includeBreeding - determines if the breeding area should be included in the functions conditions
