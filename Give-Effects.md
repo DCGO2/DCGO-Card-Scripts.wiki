@@ -1,8 +1,8 @@
 ## Give Custom Effect
+These functions give a custom effect to a specific permanent or a blanket effect to a player. 
+
     public static void AddEffectToPermanent(Permanent targetPermanent, EffectDuration effectDuration, CardSource card, ICardEffect cardEffect, EffectTiming timing)
     public static void AddEffectToPlayer(EffectDuration effectDuration, CardSource card, ICardEffect cardEffect, EffectTiming timing, Func<EffectTiming, ICardEffect> getCardEffect = null)
-
-These functions give a custom effect to a specific permanent or a blanket effect to a player. 
 
 * AddEffectToPermanent (Gives effect to specified permanent)
 > * targetPermanent - permanent selected to gain effect
