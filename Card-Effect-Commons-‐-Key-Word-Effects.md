@@ -8,6 +8,7 @@ GainAlliance gives 1 target Alliance for a specified duration
 > * activateClass - reference to effect giving Alliance
 
 GainAlliancePlayerEffect gives any target that meets requirements Alliance for a specified duration
+
     public static IEnumerator GainAlliancePlayerEffect(
     Func<Permanent, bool> permanentCondition, 
     EffectDuration effectDuration, 
