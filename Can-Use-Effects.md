@@ -321,16 +321,35 @@ There are many differences to on deletion effects based on how they are deleted 
 ## Can trigger "when a card is trashed from deck" effect
 There are different functions for trashing your own deck vs a card is trashed from any deck. You will find all the examples below.
 
-### Can trigger "when this permanent suspends" effect
+### Can trigger "when this card is trashed from deck" effect
 
     public static bool CanTriggerWhenSelfDiscardLibrary(Hashtable hashtable, CardSource card)
 
 > * hashtable - contains information about the card being trashed
 > * card - reference to the card triggering effect
 
-### Can trigger "when permanent suspends" effect
+### Can trigger "when a card is trashed from deck" effect
 
     public static bool CanTriggerWhenDiscardLibrary(Hashtable hashtable, Func<CardSource, bool> cardCondition)
 
 > * hashtable - contains information about the card being trashed
+> * cardCondition - condition for the card being trashed
+
+## Can trigger "when card is trashed from security" effect
+There are different functions for trashing your own security vs a card is trashed from any security. You will find all the examples below.
+
+### Can trigger "When this security card is trashed due to effect" effect
+
+    public static bool CanTriggerOnTrashSelfSecurity(Hashtable hashtable, Func<ICardEffect, bool> cardEffectCondition, CardSource card)
+
+> * hashtable - contains information about the card being trashed
+> * cardEffectCondition - condition for the effect doing the trashing
+> * card - reference to the card triggering effect
+
+### Can trigger "When security card is trashed due to effect" effect
+
+    public static bool CanTriggerOnTrashSecurity(Hashtable hashtable, Func<ICardEffect, bool> cardEffectCondition, Func<CardSource, bool> cardCondition)
+
+> * hashtable - contains information about the card being trashed
+> * cardEffectCondition - condition for the effect doing the trashing
 > * cardCondition - condition for the card being trashed
