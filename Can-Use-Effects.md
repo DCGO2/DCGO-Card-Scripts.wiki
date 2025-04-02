@@ -1,0 +1,190 @@
+## Can Suspend for cost functions
+
+    public static bool CanActivateSuspendCostEffect(CardSource card, bool includeBreeding = false)
+    public static bool CanActivatePermanentSuspendCostEffect(Permanent permanent, bool includeBreeding = false)
+
+> * card - reference to the card attempting to suspend (used on individual card effects to check if they can be suspended themselves)
+> * permanent - reference to the permanent attempting to be suspended (used when target is not the card using the effect)
+> * includeBreeding - determines if the breeding area should be included in the functions conditions
+
+## Can Unsuspend for cost functions
+
+    public static bool CanUnsuspend(Permanent permanent)
+
+> * permanent - reference to the permanent attempting to be unsuspended
+
+## Can Ignore Security battle
+
+    public static bool CanUseIgnoreBattle(Hashtable hashtable, CardSource card)
+
+> * hashtable - contains information about the security card
+> * card - reference to the card attempting to use this function
+
+## Was a card meeting conditions added as a digivolution source
+
+    public static bool CanTriggerOnAddDigivolutionCard(
+    Hashtable hashtable, 
+    Func<Permanent, bool> permanentCondition, 
+    Func<ICardEffect, bool> cardEffectCondition, 
+    Func<CardSource, bool> cardCondition)
+
+> * hashtable - contains information about the card added as a source (card added, card added to, effect used)
+> * permanentCondition - conditions that need to be met for the permanent of the added source
+> * cardEffectCondition - conditions that need to be met for the effect used to add the source
+> * cardCondition - conditions that need to be met for the card that was added
+
+## Can Trigger When Attacking effect functions
+
+    public static bool CanTriggerOnAttack(Hashtable hashtable, CardSource card)
+    public static bool CanTriggerOnPermanentAttack(Hashtable hashtable, Func<Permanent, bool> permanentCondition)
+
+> * hashtable - contains information about the attack (attacking permanent, defending permanent)
+> * card - reference to the card itself that is attacking
+> * permanentConditions - conditions that need to be met for the attacking permanent
+
+## Can trigger "when attack target switched" effect
+
+    public static bool CanTriggerOnAttackTargetSwitch(Hashtable hashtable, CardSource card)
+    public static bool CanTriggerOnPermanentAttackTargetSwitch(Hashtable hashtable, Func<Permanent, bool> permanentCondition)
+
+> * hashtable - contains information about the attack
+> * card - reference to the card itself that is attacking and was switched
+> * permanentConditions - conditions that need to be met for the attacking permanent
+
+## Can trigger "an effect adds a card to 1 player's hand" effect
+
+    public static bool CanTriggerOnHandAdded(Hashtable hashtable, Player player, Func<ICardEffect, bool> cardEffectCondition)
+
+> * hashtable - contains information about the card added
+> * player - player in which the card was added
+> * cardEffectCondition - conditions for the effect used to add the card
+
+## Can trigger "When cards return to hand from trash" effects
+
+    public static bool CanTriggerWhenOwnerCardsReturnToHandFromTrash(Hashtable hashtable, Func<CardSource, bool> cardCondition, CardSource card)
+    public static bool CanTriggerWhenCardsReturnToHandFromTrash(Hashtable hashtable, Func<CardSource, bool> cardCondition, CardSource card)
+
+> * hashtable - information about the card that was added from trash
+> * cardCondtion - conditions for the card being returned to hand
+> * card - reference to the card using the effect
+
+## Can trigger "When cards return to library from trash" effects
+
+    public static bool CanTriggerWhenOwnerCardsReturnToLibraryFromTrash(Hashtable hashtable, Func<CardSource, bool> cardCondition, CardSource card)
+    public static bool CanTriggerWhenCardsReturnToLibraryFromTrash(Hashtable hashtable, Func<CardSource, bool> cardCondition, CardSource card)
+
+> * hashtable - information about the card that was added from trash
+> * cardCondtion - conditions for the card being returned to hand
+> * card - reference to the card using the effect
+
+## Trigger of On Deletion effects
+There are many differences to on deletion effects based on how they are deleted or what you are checking for. You will find all the examples below.
+
+### Can trigger [On Deletion] effect
+    
+    public static bool CanTriggerOnDeletion(Hashtable hashtable, CardSource card)
+
+> * hashtable - contains information about the deletion (what and how)
+> * card - reference to the card checking for the trigger of the on deletion
+
+### Can trigger "when permanent is deleted" effect
+    
+    public static bool CanTriggerOnPermanentDeleted(Hashtable hashtable, Func<Permanent, bool> permanentCondition)
+
+> * hashtable - contains information about the deletion (what and how)
+> * permanentCondition - conditions for the permanent that was deleted
+
+### Can trigger "when permanent is deleted by battle" effects
+    
+    public static bool IsByBattle(Hashtable hashtable)
+
+> * hashtable - contains information about the deletion (what and how)
+
+### Can trigger "when permanent is deleted by Effect" effects
+    
+    public static bool IsByEffect(Hashtable hashtable, Func<ICardEffect, bool> cardEffectCondition)
+
+> * hashtable - contains information about the deletion (what and how)
+> * cardEffectCondition - conditions for the permanent that was deleted
+
+## Activation of On Deletion effects
+There are many differences to on deletion effects based on how they are deleted or what you are checking for. You will find all the examples below.
+
+### Can activate [On Deletion] effect(non ESS)
+    
+    public static bool CanActivateOnDeletion(CardSource card)
+
+> * card - the card attempting to activate its On Deletion
+
+### Can activate [On Deletion] effect(ESS)
+    
+    public static bool CanActivateOnDeletionInherited(Hashtable hashtable, CardSource card)
+
+> * hashtable - contains information about the deletion (what and how)
+> * card - the card attempting to activate its On Deletion
+
+### Whether TopCard is in trash when check [On Deletion] effect
+    
+    public static bool IsTopCardInTrashOnDeletion(Hashtable hashtable)
+
+> * hashtable - contains information about the deletion (what and how)
+
+### Whether the card that uses the effect and the top card belonged to the same permanent
+    
+    public static bool IsTopCardSamePermanent(Hashtable hashtable, CardSource card)
+
+> * hashtable - contains information about the deletion (what and how)
+> * card - the card attempting to activate its On Deletion
+
+### Can activate [On Deletion] effect that can activate if the permanent contains specific name
+    
+    public static bool CanActivateSelfOnDeletionWithContainingCardName(Hashtable hashtable, string name, CardSource card)
+
+> * hashtable - contains information about the deletion (what and how)
+> * name - name the card must contain to activate its On Deletion
+> * card - the card attempting to activate its On Deletion
+
+### Can activate [On Deletion] effect that can activate if the permanent contains specific trait
+    
+    public static bool CanActivateSelfOnDeletionWithContainingTrait(Hashtable hashtable, string name, CardSource card)
+
+> * hashtable - contains information about the deletion (what and how)
+> * name - trait the card must contain to activate its On Deletion
+> * card - the card attempting to activate its On Deletion
+
+### Can activate [On Deletion] effect that can activate if the permanent has specific colors
+    
+    public static bool CanActivateSelfOnDeletionWithCardColors(Hashtable hashtable, Func<List<CardColor>, bool> cardColorCondition, CardSource card)
+
+> * hashtable - contains information about the deletion (what and how)
+> * cardColorCondition - conditions for card color that must be met to activate its On Deletion
+> * card - the card attempting to activate its On Deletion
+
+### Can activate [On Deletion] effect that can activate if the permanent has Save text
+    
+    public static bool CanActivateSelefOnDeletionWithSaveText(Hashtable hashtable, CardSource card)
+
+> * hashtable - contains information about the deletion (what and how)
+> * card - the card attempting to activate its On Deletion
+
+## Can trigger [On End Attack] effect
+
+    public static bool CanTriggerOnEndAttack(Hashtable hashtable, CardSource card)
+
+> * hashtable - contains information about the Attack
+> * card - reference to the card attempting to use End of Attack
+
+## Can trigger "when permanent moves" effect (moved refers to going from raising to battle area and visa versa)
+
+    public static bool CanTriggerOnMove(Hashtable hashtable, Func<Permanent, bool> permanentCondition)
+
+> * hashtable - contains information about the cards being moved
+> * permanentCondition - conditions for the card being moved
+
+## Can trigger "When card is returned to library bottom from this permanent due to effect" effect
+
+    public static bool CanTriggerOnReturnToLibraryBottomDigivolutionCard(Hashtable hashtable, Func<CardSource, bool> cardCondition, CardSource card)
+
+> * hashtable - contains information about the cards being moved
+> * cardCondition - conditions for the card being returned
+> * card - the specific card being returned
