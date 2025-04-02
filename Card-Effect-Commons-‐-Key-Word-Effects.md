@@ -50,6 +50,7 @@ GainBlocker gives 1 target Blocker for a specified duration
 > * activateClass - reference to effect giving Blocker
 
 GainBlockerPlayerEffect gives any target that meets requirements Blocker for a specified duration
+
     public static IEnumerator GainBlockerPlayerEffect(
     Func<Permanent, bool> permanentCondition, 
     EffectDuration effectDuration, 
@@ -114,6 +115,7 @@ GainIceclad gives 1 target Iceclad for a specified duration
 > * activateClass - reference to effect giving Iceclad
 
 GainIcecladPlayerEffect gives any target that meets requirements Iceclad for a specified duration
+
     public static IEnumerator GainIcecladPlayerEffect(
     Func<Permanent, bool> permanentCondition, 
     EffectDuration effectDuration, 
@@ -199,6 +201,7 @@ GainRush gives 1 target Rush for a specified duration
 > * activateClass - reference to effect giving Rush
 
 GainRushPlayerEffect gives any target that meets requirements Rush for a specified duration
+
     public static IEnumerator GainRushPlayerEffect(
     Func<Permanent, bool> permanentCondition, 
     EffectDuration effectDuration, 
