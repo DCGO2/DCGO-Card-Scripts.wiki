@@ -265,5 +265,72 @@ There are many differences to on deletion effects based on how they are deleted 
 
     public static bool CanTriggerOptionMainEffect(Hashtable hashtable, CardSource card)
 
-> * hashtable - contains information about the cards being unsuspended
-> * card - reference to the card being unsuspended
+> * hashtable - contains information about the cards being played
+> * card - reference to the card being played
+
+## Can trigger [Security] effect
+
+    public static bool CanTriggerSecurityEffect(Hashtable hashtable, CardSource card)    
+
+> * hashtable - contains information about the effect being triggered
+> * card - reference to the card being triggering the effect
+
+## Can trigger "when hand cards added" effect
+
+    public static bool CanTriggerWhenAddHand(Hashtable hashtable, Func<Player, bool> playerCondition, Func<ICardEffect, bool> cardEffectCondition)
+
+> * hashtable - contains information about the card being added
+> * playerCondition - conditions for the player adding a card
+> * cardEffectCondition - conditions for the card being added
+
+## Can trigger "when security cards added" effect
+
+    public static bool CanTriggerWhenAddSecurity(Hashtable hashtable, Func<Player, bool> playerCondition)
+
+> * hashtable - contains information about the card being added
+> * playerCondition - conditions for the player adding a card
+
+## Can trigger "when a Digimon deletes opponent's Digimon" effect
+
+    public static bool CanTriggerWhenDeleteOpponentDigimon(
+    Hashtable hashtable,
+    Func<Permanent, bool> winnerCondition,
+    Func<Permanent, bool> loserCondition)
+
+> * hashtable - contains information about the card being deleted
+> * winnerCondition - conditions for the card that deleted the other
+> * loserCondition - conditions for the card that was deleted
+
+## Can trigger "when a Digimon deletes opponent's Digimon by battle" effect
+
+    public static bool CanTriggerWhenDeleteOpponentDigimonByBattle(
+    Hashtable hashtable,
+    Func<Permanent, bool> winnerCondition,
+    Func<Permanent, bool> loserCondition,
+    bool isOnlyWinnerSurvive,
+    Func<Permanent, bool> winnerRealCondition = null,
+    Func<Permanent, bool> loserRealCondition = null)
+
+> * hashtable - contains information about the card being deleted
+> * winnerCondition - conditions for the card that deleted the other
+> * loserCondition - conditions for the card that was deleted
+> * isOnlyWinnerSurvive - whether or not the "winning" digimon can be the only survivor
+> * winnerRealCondition - conditions for the card that deleted the other, after other effect - OPTIONAL
+> * loserRealCondition - conditions for the card that was deleted, after other effect - OPTIONAL
+
+## Can trigger "when a card is trashed from deck" effect
+There are different functions for trashing your own deck vs a card is trashed from any deck. You will find all the examples below.
+
+### Can trigger "when this permanent suspends" effect
+
+    public static bool CanTriggerWhenSelfDiscardLibrary(Hashtable hashtable, CardSource card)
+
+> * hashtable - contains information about the card being trashed
+> * card - reference to the card triggering effect
+
+### Can trigger "when permanent suspends" effect
+
+    public static bool CanTriggerWhenDiscardLibrary(Hashtable hashtable, Func<CardSource, bool> cardCondition)
+
+> * hashtable - contains information about the card being trashed
+> * cardCondition - condition for the card being trashed
