@@ -1,3 +1,72 @@
+## Can Trigger "On Play" effects
+There are different functions for playing this card vs playing any card. You will find all the examples below.
+
+### Can trigger [On Play] effect
+
+    public static bool CanTriggerOnPlay(Hashtable hashtable, CardSource card, Func<SelectCardEffect.Root, bool> rootCondition = null)
+
+> * hashtable - information about the card being played
+> * card - reference to the card being played
+> * rootCondition - conditions about where the card is being played from
+
+### Can trigger "When permanent is played" effect
+
+    public static bool CanTriggerOnPermanentPlay(
+    Hashtable hashtable,
+    Func<Permanent, bool> permanentCondition,
+    Func<SelectCardEffect.Root, bool> rootCondition = null)
+
+> * hashtable - information about the card being played
+> * permanentCondition - conditions for the permanent that was played
+> * rootCondition - conditions about where the card is being played from
+
+## Can Trigger "When Digivolving" effects
+There are different functions for digivolving this card vs digivolving any card. You will find all the examples below.
+
+### Can trigger [When Digivolving] effect
+
+    public static bool CanTriggerWhenDigivolving(Hashtable hashtable, CardSource card, Func<SelectCardEffect.Root, bool> rootCondition = null)
+
+> * hashtable - information about the card being digivolved
+> * card - reference to the card being digivolved
+> * rootCondition - conditions about where the card is being digivolved from
+
+### Can trigger "When permanent digivolves" effect
+
+    public static bool CanTriggerWhenPermanentDigivolving(
+    Hashtable hashtable,
+    Func<Permanent, bool> permanentCondition,
+    Func<SelectCardEffect.Root, bool> rootCondition = null)
+
+> * hashtable - information about the card being digivolved
+> * permanentCondition - conditions for the permanent that was digivolved
+> * rootCondition - conditions about where the card is being digivolved from
+
+## Can trigger one of [On Play] effect or [When Digivolving] effect
+There are different functions for playing/digivolving this card vs playing/digivolving any card. You will find all the examples below.
+
+### Can trigger [When Digivolving] effect
+
+    static bool CanTriggerOnEnterField(Hashtable hashtable, CardSource card, bool isEvolution, Func<SelectCardEffect.Root, bool> rootCondition = null)
+
+> * hashtable - information about the card entering battle area
+> * card - reference to the card entering battle area
+> * isEvolution - is played or is digivolved
+> * rootCondition - conditions about where the card entering battle area from
+
+### Can trigger "When permanent is played or digivolves" effect
+
+    static bool CanTriggerOnPermanentEnterField(
+    Hashtable hashtable,
+    Func<Permanent, bool> permanentCondition,
+    bool isEvolution,
+    Func<SelectCardEffect.Root, bool> rootCondition = null)
+
+> * hashtable - information about the card entering battle area
+> * permanentCondition - conditions for the card entering battle area
+> * isEvolution - is played or is digivolved
+> * rootCondition - conditions about where the card entering battle area from
+
 ## Can Suspend for cost functions
 
     public static bool CanActivateSuspendCostEffect(CardSource card, bool includeBreeding = false)
@@ -353,3 +422,112 @@ There are different functions for trashing your own security vs a card is trashe
 > * hashtable - contains information about the card being trashed
 > * cardEffectCondition - condition for the effect doing the trashing
 > * cardCondition - condition for the card being trashed
+
+## Can trigger "When this card is linked" effect
+
+    public static bool CanTriggerWhenLinking(Hashtable hashtable, Func<Permanent, bool> permanentCondition, CardSource card)
+
+> * hashtable - contains information about the card being linked
+> * permanentCondition - condition for the permanent being linked
+> * card - reference to the card triggering effect
+
+### Can trigger "When a card gets linked" effect
+
+    public static bool CanTriggerWhenLinked(Hashtable hashtable, Func<Permanent, bool> permanentCondition, Func<CardSource, bool> sourcecCondition)
+
+> * hashtable - contains information about the card being linked
+> * permanentCondition - condition for the permanent being linked
+> * sourcecCondition - condition for the card being linked
+
+##  Can trigger "when a security cards is lost" effect
+
+    public static bool CanTriggerWhenLoseSecurity(Hashtable hashtable, Func<Player, bool> playerCondition)
+
+> * hashtable - contains information about the card being removed
+> * playerCondition - condition for the player losing security
+
+## Can trigger "when permanent would digivolve" effect
+There are different functions for digivolving your own digimon vs digivolving any digimon. You will find all the examples below.
+
+### Can trigger "When card would digivolve" effects of 1 permanent
+
+    public static bool CanTriggerWhenPermanentWouldDigivolveOfCard(Hashtable hashtable, Func<CardSource, bool> cardCondition, CardSource card)
+
+> * hashtable - contains information about the card being digivolved
+> * cardCondition - condition for the card digivolving
+> * card - reference to the card using effect
+
+### Can trigger when "1 Digimon would digivolve into 1 card" effect
+
+    public static bool CanTriggerWhenPermanentWouldDigivolve(
+    Hashtable hashtable, 
+    Func<Permanent, bool> permanentCondition,
+    Func<CardSource, bool> cardCondition)
+
+> * hashtable - contains information about the card being digivolved
+> * permanentCondition - condition for the permanent being digivolved
+> * cardCondition - condition for the card digivolving
+
+## Can trigger "When permanent would be played" effects of 1 permanent
+
+    public static bool CanTriggerWhenPermanentWouldPlay(Hashtable hashtable, Func<CardSource, bool> cardCondition)
+
+> * hashtable - contains information about the card being played
+> * cardCondition - condition for the card being played
+
+## Can trigger "when permanent would leave the battle area" effect
+There are different functions for this permanent leaving the battle area vs any permanent. You will find all the examples below.
+
+### Can trigger "When this permanent would leave the battle area" effects of 1 card
+
+    public static bool CanTriggerWhenRemoveField(Hashtable hashtable, CardSource card)
+
+> * hashtable - contains information about the card being removed
+> * card - reference to the card using effect
+
+### Can trigger "When this permanent would leave the battle area" effects of 1 permanent
+
+    public static bool CanTriggerWhenPermanentRemoveField(Hashtable hashtable, Func<Permanent, bool> permanentCondition)
+
+> * hashtable - contains information about the card being removed
+> * permanentCondition - condition for the permanent being removed
+
+## Can trigger "When permanent uses Digi-Burst" effects
+
+    public static bool CanTriggerWhenUseDigiBurst(
+    Hashtable hashtable, 
+    Func<Permanent, bool> permanentCondition, 
+    Func<ICardEffect, bool> cardEffectCondition)
+
+> * hashtable - contains information about the Digi-Burst
+> * permanentCondition - condition for the permanent using Digi-Burst
+> * cardEffectCondition - condition for the card being trashed
+
+## Can trigger "when use an option card" effect
+There are different functions for using your option card vs any option card. You will find all the examples below.
+
+### Can trigger "When you use an Option card" effects
+
+    public static bool CanTriggerWhenOwnerUseOption(
+    Hashtable hashtable, 
+    Func<CardSource, bool> cardCondition, 
+    Func<int, bool> constCondition, 
+    CardSource card)
+
+> * hashtable - contains information about the card being used
+> * cardCondition - conditions for the card being used
+> * constCondition - conditions for the cost of card being used
+> * card - reference to the card using effect
+
+### Can trigger "When you or the opponent use an Option card" effects
+
+    public static bool CanTriggerWhenOwnerUseOption(
+    Hashtable hashtable, 
+    Func<CardSource, bool> cardCondition, 
+    Func<int, bool> constCondition, 
+    CardSource card)
+
+> * hashtable - contains information about the card being used
+> * cardCondition - conditions for the card being used
+> * constCondition - conditions for the cost of card being used
+> * card - reference to the card using effect
