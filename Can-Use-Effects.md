@@ -188,3 +188,82 @@ There are many differences to on deletion effects based on how they are deleted 
 > * hashtable - contains information about the cards being moved
 > * cardCondition - conditions for the card being returned
 > * card - the specific card being returned
+
+## Can trigger "when this permanent suspends" effect
+
+    public static bool CanTriggerWhenSelfPermanentSuspends(Hashtable hashtable, CardSource card)
+
+> * hashtable - contains information about the cards being suspended
+> * card - reference to the card being suspended
+
+## Can trigger "when permanent suspends" effect
+
+    public static bool CanTriggerWhenPermanentSuspends(Hashtable hashtable, Func<Permanent, bool> permanentCondition)
+
+> * hashtable - contains information about the cards being suspended
+> * permanentCondition- conditions for the permanent being suspended
+
+## Can trigger "When this digivolution card is trashed due to activating this Digimon's <Digi-Burst>" effect
+
+    public static bool CanTriggerOnTrashBySelfDigiBurst(Hashtable hashtable, CardSource card)
+
+> * hashtable - contains information about the cards being trashed
+> * card - reference to the card being trashed
+
+## Can trigger "When this digivolution card is trashed" effect
+
+    public static bool CanTriggerOnTrashSelfDigivolutionCard(Hashtable hashtable, Func<ICardEffect, bool> cardEffectCondition, CardSource card)
+
+> * hashtable - contains information about the cards being trashed
+> * cardEffectCondition - conditions for the effect that trashed cards
+> * card - reference to the card being trashed
+
+## Can trigger "When this digivolution card is trashed due to effect" effect
+
+    public static bool CanTriggerOnTrashDigivolutionCard(
+    Hashtable hashtable, 
+    Func<Permanent, bool> permanentCondition, 
+    Func<ICardEffect, bool> cardEffectCondition, 
+    Func<CardSource, bool> cardCondition)
+
+> * hashtable - contains information about the cards being trashed
+> * permanentCondition - conditions for the permanent being trashed from
+> * cardEffectCondition - conditions for the effect that trashed cards
+> * cardCondition- conditions for the cards being trashed
+
+## Can trigger "When this hand card is trashed due to effect" effect
+
+    public static bool CanTriggerOnTrashSelfHand(Hashtable hashtable, Func<ICardEffect, bool> cardEffectCondition, CardSource card)
+
+> * hashtable - contains information about the cards being trashed
+> * cardEffectCondition - conditions for the effect that trashed cards
+> * card - reference to the card being trashed
+
+## Can trigger "When hand card is trashed due to effect" effect
+
+    public static bool CanTriggerOnTrashHand(Hashtable hashtable, Func<ICardEffect, bool> cardEffectCondition, Func<CardSource, bool> cardCondition)
+
+> * hashtable - contains information about the cards being trashed
+> * cardEffectCondition - conditions for the effect that trashed cards
+> * cardCondition- conditions for the cards being trashed
+
+## Can trigger "when this permanent unsuspends" effect
+
+    public static bool CanTriggerWhenSelfPermanentUnsuspends(Hashtable hashtable, CardSource card)
+
+> * hashtable - contains information about the cards being unsuspended
+> * card - reference to the card being unsuspended
+
+## Can trigger "when permanent unsuspends" effect
+
+    public static bool CanTriggerWhenPermanentUnsuspends(Hashtable hashtable, Func<Permanent, bool> permanentCondition)
+
+> * hashtable - contains information about the cards being unsuspended
+> * permanentCondition- conditions for the permanent that is unsuspended
+
+## Can trigger option [Main] effect
+
+    public static bool CanTriggerOptionMainEffect(Hashtable hashtable, CardSource card)
+
+> * hashtable - contains information about the cards being unsuspended
+> * card - reference to the card being unsuspended
