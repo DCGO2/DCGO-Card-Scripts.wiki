@@ -18,12 +18,11 @@ Methods to determine the Digimon with the lowest/highest DP, Cost, Level [Here](
 
 # Other
 These classes are general functions used in various situations the main ones you may need to know about are:
-* GameContextDetermination
 * GetFromHashtable
 * HashtableSetting
 * RevealLibrary
 * TrashDigivolutionCards
 * TrashLinkCards
 
-## Game Context Determination
+### Game Context Determination
 Helpful functions to determine the current game state including what is on board, trash, hand, Etc. Examples of each can be found [Here](https://github.com/DCGO2/DCGO-Card-Scripts/wiki/Card-Effect-Commons-‐-Game-Context-Determination)
