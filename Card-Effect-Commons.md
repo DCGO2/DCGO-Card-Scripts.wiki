@@ -26,3 +26,6 @@ These classes are general functions used in various situations the main ones you
 
 ### Game Context Determination
 Helpful functions to determine the current game state including what is on board, trash, hand, Etc. Examples of each can be found [Here](https://github.com/DCGO2/DCGO-Card-Scripts/wiki/Card-Effect-Commons-‐-Game-Context-Determination)
+
+### Reveal Library
+Helpful functions to reveal cards from the deck and perform various actions with them (add to hand, trash, place back on top/bottom). Examples of each can be found [Here](https://github.com/DCGO2/DCGO-Card-Scripts/wiki/Card-Effect-Commons-‐-Reveal-Library)
