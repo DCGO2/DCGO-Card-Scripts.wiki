@@ -82,8 +82,11 @@ These timing if statements indicate a unique effect on the card, this includes e
 
     }
 
+# Card Effect Classes
+Classes used when creating a new effect. There are several more used by other pre existing classes, but we are only going to cover the ones you may actually use here. The Activate Class is the most commonly used class
+
 ## Activate Class
-Most commonly used effect class (there are others). Indicates and activated effect.
+Most commonly used effect class. Indicates and activated effect.
 * SetUpICardEffect initializes the effect for use, parameters are as follows
 > * String: Effect Name - short hand name for effect
 > * Func<bool>: CanUseCondition - Bool return method for determining if the effect can trigger
