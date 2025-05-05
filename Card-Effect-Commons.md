@@ -1,7 +1,7 @@
 Card Effect Commons contains many commonly used functions and classes for card effects. This class will be the most used class when creating card effects.
 
 # Can Use Effects
-Commonly used functions to determine if certain effects can be used. Most of these return True/False if the parameters meet the appropriate conditions to carry out the effect. These effects are used most of the time within the CanUseCondition functions of card effects find them all [Here](https://github.com/DCGO2/DCGO-Card-Scripts/wiki/Card-Effect-Commons-‐-Can-Use-Effects).
+Commonly used functions to determine if certain effects can be used. Most of these return True/False if the parameters meet the appropriate conditions to carry out the effect. These effects are used most of the time within the CanUseCondition functions of card effects (or the trigger timing) find them all [Here](https://github.com/DCGO2/DCGO-Card-Scripts/wiki/Card-Effect-Commons-‐-Can-Use-Effects).
 
 # Give Effect
 These classes/functions are meant to give an effect to a player/permanent (stack). There are commonly given effects or custom effects. 
