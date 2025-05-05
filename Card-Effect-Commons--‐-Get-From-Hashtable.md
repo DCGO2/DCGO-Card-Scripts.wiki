@@ -1,109 +1,109 @@
 Functions that return a certain value from the passed hashtable parameter
 
-# Get CardEffect
+### Get CardEffect
 GetCardEffectFromHashtable returns ICardEffect interface
 
-# Get SkillInfo
+### Get SkillInfo
 GetSkillFromHashtable returns List<SkillInfo>
 
-# Get Root
+### Get Root
 GetRootFromHashtable returns SelectCardEffect.Root enum
 
-# Get Is Attack
+### Get Is Attack
 IsAttack returns bool
 
-# Get Is Block
+### Get Is Block
 IsBlock returns bool
 
-# Get Is Burst
+### Get Is Burst
 IsBurst returns bool
 
-# Get Is From Same Digimon
+### Get Is From Same Digimon
 IsFromSameDigimon returns bool
 
-# Get Is From Digimon
+### Get Is From Digimon
 IsFromDigimon returns bool
 
-# Get Is From Digimon Digivolution Cards
+### Get Is From Digimon Digivolution Cards
 IsFromDigimonDigivolutionCards returns bool
 
-# Get Get TopCard From Effect Hashtable
+### Get Get TopCard From Effect Hashtable
 GetTopCardFromEffectHashtable returns CardSource class
 
-# Get Evo Root Tops From Enter Field Hashtable
+### Get Evo Root Tops From Enter Field Hashtable
 GetEvoRootTopsFromEnterFieldHashtable returns List<CardSource>
 
-# Get Played Permanents From Enter Field Hashtable
+### Get Played Permanents From Enter Field Hashtable
 GetPlayedPermanentsFromEnterFieldHashtable returns List<Permanent>
 
-# Get Attacker From Hashtable
+### Get Attacker From Hashtable
 GetAttackerFromHashtablereturns Permanent class
 
-# Get Hashtables From Hashtable
+### Get Hashtables From Hashtable
 GetHashtablesFromHashtable returns List<Hashtable>
 
-# Get TopCard From One Hashtable
+### Get TopCard From One Hashtable
 GetTopCardFromOneHashtable returns CardSource class
 
-# Get Card From Hashtable
+### Get Card From Hashtable
 GetCardFromHashtable returns CardSource class
 
-# Get Battle From Hashtable
+### Get Battle From Hashtable
 GetBattleFromHashtable returns IBattle interface
 
-# Is DP Zero Delete
+### Is DP Zero Delete
 IsDPZeroDelete returns bool
 
-# Is Only 1 Card Played
+### Is Only 1 Card Played
 IsOnly1CardPlayed returns List
 
-# Get PlayCard Class From Hashtable
+### Get PlayCard Class From Hashtable
 GetPlayCardClassFromHashtable returns PlayCardClass class
 
-# Is Evolution
+### Is Evolution
 IsEvolution returns bool
 
-# Get Player From Hashtable
+### Get Player From Hashtable
 GetPlayerFromHashtable returns Player class
 
-# Get Players From Hashtable
+### Get Players From Hashtable
 GetPlayersFromHashtable returns List<Player>
 
-# Get Permanents From Hashtable
+### Get Permanents From Hashtable
 GetPermanentsFromHashtable returns List<Permanent>
 
-# Get Winner Permanents Real From Hashtable (List of permanents surviving battle AFTER protections)
+### Get Winner Permanents Real From Hashtable (List of permanents surviving battle AFTER protections)
 GetWinnerPermanentsRealFromHashtable returns List<Permanent>
 
-# Get Loser Permanents From Hashtable
+### Get Loser Permanents From Hashtable
 GetLoserPermanentsFromHashtable returns List<Permanent>
 
-# Get Discarded Cards From Hashtable
+### Get Discarded Cards From Hashtable
 GetDiscardedCardsFromHashtable returns List<CardSource>
 
-# Get Card Sources From Hashtable
+### Get Card Sources From Hashtable
 GetCardSourcesFromHashtable returns List<CardSource>
 
-# Get Deck Bottom Cards From Hashtable
+### Get Deck Bottom Cards From Hashtable
 GetDeckBottomCardsFromHashtable returns List<CardSource>
 
-# Get Digivolution Roots From Enter Field Hashtable
+### Get Digivolution Roots From Enter Field Hashtable
 GetDigivolutionRootsFromEnterFieldHashtable returns List<CardSource>
 
-# Get Permanent From Hashtable
+### Get Permanent From Hashtable
 GetPermanentFromHashtable returns Permanent class
 
-# Is Digivolved From Same Level From Enter Field Hashtable
+### Is Digivolved From Same Level From Enter Field Hashtable
 IsDigivolvedFromSameLevelFromEnterFieldHashtable returns bool
 
-# Is Alliance
+### Is Alliance
 IsAlliance returns bool
 
-# is Jogress
+### is Jogress
 isJogress returns bool
 
-# Is Diji Xros
+### Is Diji Xros
 IsDijiXros returns bool
 
-# Get Digi Xros Count
+### Get Digi Xros Count
 GetDigiXrosCount returns int
