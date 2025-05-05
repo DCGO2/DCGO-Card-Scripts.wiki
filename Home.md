@@ -19,7 +19,7 @@ This Repo will contain 2 main folders Card Effects and Scripts.
 ### Scripts
 * Contains Scripts of a general nature and repeated use within card effects
 * This includes things like Keywords, Card selection, and common functions
-    * [Card Effect Classes](https://github.com/DCGO2/DCGO-Card-Scripts/wiki/Card-Effects)
+    * [Card Effect Classes](https://github.com/DCGO2/DCGO-Card-Scripts/wiki/Card-Effects#card-effect-classes)
     * [Card Effect Commons](https://github.com/DCGO2/DCGO-Card-Scripts/wiki/Card-Effect-Commons)
     * [CardEffectFactory](https://github.com/DCGO2/DCGO-Card-Scripts/wiki/CardEffectFactory)
     * Other Classes
