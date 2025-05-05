@@ -14,9 +14,9 @@ Find them all [Here](https://github.com/DCGO2/DCGO-Card-Scripts/wiki/Card-Effect
 Methods to give a permanent or a player a specific keyword. Each keyword has specific conditions for activation and timing you can find details on each [Here](https://github.com/DCGO2/DCGO-Card-Scripts/wiki/Card-Effect-Commons-‐-Keyword-Effects).
 
 # Min/Max DP/Cost/Level
-Methods to determine the Digimon with the lowest/highest DP, Cost, Level [Here](https://github.com/DCGO2/DCGO-Card-Scripts/wiki/Card-Effect-Commons-‐-Min-Max-Level,-DP,-Cost)
+Methods to determine the Digimon with the lowest/highest DP, Cost, Level for certain effects.
 
-## Cost
+### Cost
     public static bool IsMaxCost(Permanent permanent, Player owner, bool IsDigimonOnly)
 
 * used to check if the permanent has the highest play cost on owners field
@@ -32,7 +32,7 @@ Methods to determine the Digimon with the lowest/highest DP, Cost, Level [Here](
 > * IsDigimonOnly = determines if tamers will be checked as well
 > * condition = a permanent specific condition, OPTIONAL
 
-## DP
+### DP
     public static bool IsMaxDP(Permanent permanent, Player owner, Func<Permanent, bool> permanentCondition)
 
 * used to check if the permanent has the highest DP on owners field
@@ -47,7 +47,7 @@ Methods to determine the Digimon with the lowest/highest DP, Cost, Level [Here](
 > * owner = the player which board is being checked
 > * condition = a permanent specific condition, OPTIONAL
 
-## Level
+### Level
     public static bool IsMaxLevel(Permanent permanent, Player owner)
     public static bool IsMinLevel(Permanent permanent, Player owner)
 
