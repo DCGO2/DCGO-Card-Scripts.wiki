@@ -22,5 +22,5 @@ This Repo will contain 2 main folders Card Effects and Scripts.
     * [Card Effect Classes](https://github.com/DCGO2/DCGO-Card-Scripts/wiki/Card-Effects#card-effect-classes)
     * [Card Effect Commons](https://github.com/DCGO2/DCGO-Card-Scripts/wiki/Card-Effect-Commons)
     * [CardEffectFactory](https://github.com/DCGO2/DCGO-Card-Scripts/wiki/CardEffectFactory)
-    * Other Classes
+    * [Other Classes](https://github.com/DCGO2/DCGO-Card-Scripts/wiki/Other-Classes)
     
