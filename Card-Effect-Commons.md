@@ -67,6 +67,9 @@ These classes are general functions used in various situations the main ones you
 * TrashDigivolutionCards
 * TrashLinkCards
 
+### Get From Hashtable
+Functions used to get certain information from within a given hashtable. Useful within card effects that require detailed information of the effect being performed or the action taken. Most of the time these are only used within other CardEffectCommon functions. [Here](https://github.com/DCGO2/DCGO-Card-Scripts/wiki/Card-Effect-Commons---Get-From-Hashtable)
+
 ### Game Context Determination
 Helpful functions to determine the current game state including what is on board, trash, hand, Etc. Examples of each can be found [Here](https://github.com/DCGO2/DCGO-Card-Scripts/wiki/Card-Effect-Commons-‐-Game-Context-Determination)
 
