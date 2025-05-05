@@ -105,4 +105,37 @@ Most commonly used effect class. Indicates and activated effect.
     activateClass.SetUpICardEffect("", CanUseCondition, card);
     activateClass.SetUpActivateClass(CanActivateCondition, ActivateCoroutine, -1, true, EffectDiscription());
     cardEffects.Add(activateClass);
-    
+
+## Add Skill Class
+
+## Can Not Affected Class
+
+## Can Not Be Destroyed Class
+
+## Can Not Move Class
+
+## Can Not Play Class
+
+## Can Not Put Field Class
+
+## Can Not Reduce Cost Class
+
+## Can Not Return To Hand Class
+
+## Can Not Return To Library Class
+
+## Change Base Card Color Class
+
+## Change Base Card Name Class
+
+## Change Security Attack Class
+
+## Disable Effect Class
+
+## Immune from De-Digivolve Class
+
+## Immune from DP Minus Class
+
+## Immune from Stack Trashing class
+
+## Treat as Digimon Class
