@@ -11,7 +11,7 @@ These classes/functions are meant to give an effect to a player/permanent (stack
 Find them all [Here](https://github.com/DCGO2/DCGO-Card-Scripts/wiki/Card-Effect-Commons-‐-Give-Effects).
 
 # Keyword Effects
-Methods to give a permanent or a player a specific keyword. Each keyword has specific conditions for activation and timing you can find details on each [Here](https://github.com/DCGO2/DCGO-Card-Scripts/wiki/Card-Effect-Commons-‐-Keyword-Effects).
+Methods to give a permanent or a player a specific keyword. Each keyword has specific conditions for activation and timing you can find details on each [Here](https://github.com/DCGO2/DCGO-Card-Scripts/wiki/Card-Effect-Commons-‐-Key-Word-Effects).
 
 # Min/Max DP/Cost/Level
 Methods to determine the Digimon with the lowest/highest DP, Cost, Level for certain effects.
