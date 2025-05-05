@@ -75,3 +75,31 @@ Helpful functions to determine the current game state including what is on board
 
 ### Reveal Library
 Helpful functions to reveal cards from the deck and perform various actions with them (add to hand, trash, place back on top/bottom). Examples of each can be found [Here](https://github.com/DCGO2/DCGO-Card-Scripts/wiki/Card-Effect-Commons-‐-Reveal-Library)
+
+### Trash Digivolution Cards
+
+    public static IEnumerator SelectTrashDigivolutionCards(Func<Permanent, bool> permanentCondition, Func<CardSource, bool> cardCondition, int maxCount, bool canNoTrash, bool isFromOnly1Permanent, ICardEffect activateClass, string selectString = "Digimon", Func<Permanent, List<CardSource>, IEnumerator> afterSelectionCoroutine = null)
+
+* used to Select Digivolution Cards to trash
+> * permanentCondition = a permanent specific condition
+> * cardCondition = a card specific condition
+> * maxCount = maximum number of cards to trash
+> * canNoTrash = can the user decline to trash
+> * isFromOnly1Permanent = can you select from only 1 permanent
+> * activateClass = the ICardEffect using this selection
+> * selectString = text for selection box "Digimon" is default
+> * afterSelectionCoroutine = ienumerator to call after selection, passing the permanent and list of cards trashed
+
+### Trash Link Cards
+
+    public static IEnumerator SelectTrashLinkedCards(Func<Permanent, bool> permanentCondition, Func<CardSource, bool> cardCondition, int maxCount, bool canNoTrash, bool isFromOnly1Permanent, ICardEffect activateClass, string selectString = "Digimon", Func<Permanent, List<CardSource>, IEnumerator> afterSelectionCoroutine = null)
+
+* used to Select Linked Cards to trash
+> * permanentCondition = a permanent specific condition
+> * cardCondition = a card specific condition
+> * maxCount = maximum number of cards to trash
+> * canNoTrash = can the user decline to trash
+> * isFromOnly1Permanent = can you select from only 1 permanent
+> * activateClass = the ICardEffect using this selection
+> * selectString = text for selection box "Digimon" is default
+> * afterSelectionCoroutine = ienumerator to call after selection, passing the permanent and list of cards trashed
