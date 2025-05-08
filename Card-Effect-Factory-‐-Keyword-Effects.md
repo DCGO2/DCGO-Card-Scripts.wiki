@@ -1,4 +1,5 @@
-These functions are used for adding keywords to cards that passively have them. This is used both for keywords that aren't part of any effect (such as the <Piercing> on BT21-052 Examon (X Antibody)) and for keywords that cards gain so long as a particular condition is true (like the inherited <Piercing> on BT20-089 Code Cracker Fang & Hacker Judge). It is _not_ used for keywords gained for a specified duration (like <Piercing> on BT21-014 BurningGreymon), which is instead handled by CardEffectCommons's similar effects. A list of all relevant functions is below:
+These functions are used for adding keywords to cards that passively have them. This is used both for keywords that aren't part of any effect (such as the <Piercing> on BT21-052 Examon (X Antibody)) and for keywords that cards gain so long as a particular condition is true (like the inherited <Piercing> on BT20-089 Code Cracker Fang & Hacker Judge). It is _not_ used for keywords gained for a specified duration (like <Piercing> on BT21-014 BurningGreymon), which is instead handled by CardEffectCommons's similar effects. If you're trying to add a keyword to a different effect and there's not a non-self function listed here to accomplish it, use [AddSkillClass](https://github.com/DCGO2/DCGO-Card-Scripts/wiki/Card-Effects#add-skill-class)
+A list of all relevant functions is below:
 
 # Alliance
 
