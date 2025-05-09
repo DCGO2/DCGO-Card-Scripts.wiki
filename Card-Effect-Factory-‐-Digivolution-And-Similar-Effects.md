@@ -1,4 +1,4 @@
-This section is for continuous effects that affect playing, digivolving, or linking cards. 
+This section is for continuous effects that affect digivolving or linking cards. 
 
 # Add Digivolution Requirement
 
