@@ -1,7 +1,5 @@
 Card Effect Factory contains all the functions that have to do with creating new continuous effects on the gamestate. Giving cards passive keyword effects and special digivolution requirements are examples of this.
 
-**This section of documentation is a WIP and many links are currently dead.**
-
 # Keyword Effects
 This contains functionality for giving cards keywords that that's present passively, i.e. not part of a triggered effect. Anything that's triggered should instead be handled by the similar functionality in CardEffectCommons. The functions in this category that should be used when making cards are detailed [here](https://github.com/DCGO2/DCGO-Card-Scripts/wiki/Card-Effect-Factory-‐-Keyword-Effects).
 
