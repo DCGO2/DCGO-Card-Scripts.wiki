@@ -40,6 +40,30 @@ To add a link requirement to a card, use AddSelfLinkConditionStaticEffect. Note 
 > * cardCondition: A function that determines whether a card can be linked to to by this method. The default of null is correct if the card being implemented is the one that's linking to something, but if you're linking a different card to something using this method then this should be non-null.
 > * effectName: The name of the link method, defaults to null
 
+# Change digivolution cost
+
+To change digivolution cost, use ChangeDigivolutionCostStaticEffect
+
+public static ChangeCostClass ChangeDigivolutionCostStaticEffect<T>(
+        T changeValue,
+        Func<Permanent, bool> permanentCondition,
+        Func<CardSource, bool> cardCondition,
+        Func<SelectCardEffect.Root, bool> rootCondition,
+        bool isInheritedEffect,
+        CardSource card,
+        Func<bool> condition,
+        bool setFixedCost)
+
+> * changeValue: This should be either an int (if the change is by a constant amount) or a function that returns an int (if the change can vary). A negative value reduces digivolution cost, positive increases it
+> * permanentCondition: The condition a permanent must meet for digivolution from it to have its cost changed by this effect
+> * cardCondition: A function that determines whether a card being digivolved to can have its cost changed by this effect
+> * rootCondition: This is used if the effect cares about where the card you're digivolving to is, if it doesn't matter then it should be set to null, or just given a function that always returns true.
+> * isInheritedEffect: True if the card should grant this effect as an inherit, false if it should only apply with it as the top card
+> * card: The card who is adding this condition
+> * condition: a function to determine if this digivolution method is currently valid
+> * setFixedCost: If true, this cost modification will replace the digivolution cost instead of modify it.
+
+
 # Changing link max
 
 To alter the max link capacity of a card, use ChangeSelfLinkMaxStaticEffect
