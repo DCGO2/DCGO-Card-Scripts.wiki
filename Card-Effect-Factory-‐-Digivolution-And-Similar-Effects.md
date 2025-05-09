@@ -60,7 +60,7 @@ public static ChangeCostClass ChangeDigivolutionCostStaticEffect<T>(
 > * rootCondition: This is used if the effect cares about where the card you're digivolving to is, if it doesn't matter then it should be set to null, or just given a function that always returns true.
 > * isInheritedEffect: True if the card should grant this effect as an inherit, false if it should only apply with it as the top card
 > * card: The card who is adding this condition
-> * condition: a function to determine if this digivolution method is currently valid
+> * condition: a function to determine if this digivolution cost change is currently valid
 > * setFixedCost: If true, this cost modification will replace the digivolution cost instead of modify it.
 
 
