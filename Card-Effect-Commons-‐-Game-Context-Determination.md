@@ -144,6 +144,12 @@ The following examples are game states related to an Permanent or stack.
 
 > * permanent - reference to the permanent being checked
 
+## Whether the permanent is Tamer and in the Battle Area
+
+  public static bool IsPermanentExistsOnBattleAreaTamer(Permanent permanent)
+
+> * permanent - reference to the permanent being checked
+
 ## Whether the permanent is Digimon and in the card's owner's Battle Area
 
   public static bool IsPermanentExistsOnOwnerBattleAreaDigimon(Permanent permanent, CardSource card)
@@ -151,9 +157,23 @@ The following examples are game states related to an Permanent or stack.
 > * permanent - reference to the permanent being checked
 > * card - reference to the card to find the owner
 
+## Whether the permanent is Tamer and in the card's owner's Battle Area
+
+  public static bool IsPermanentExistsOnOwnerBattleAreaTamer(Permanent permanent, CardSource card)
+
+> * permanent - reference to the permanent being checked
+> * card - reference to the card to find the owner
+
 ## Whether the permanent is Digimon and in the card's owner's opponent's Battle Area
 
   public static bool IsPermanentExistsOnOpponentBattleAreaDigimon(Permanent permanent, CardSource card)
+
+> * permanent - reference to the permanent being checked
+> * card - reference to the card to find the owner
+
+## Whether the permanent is Tamer and in the card's owner's opponent's Battle Area
+
+  public static bool IsPermanentExistsOnOpponentBattleAreaTamer(Permanent permanent, CardSource card)
 
 > * permanent - reference to the permanent being checked
 > * card - reference to the card to find the owner
