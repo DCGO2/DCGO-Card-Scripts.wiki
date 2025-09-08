@@ -78,3 +78,35 @@ To alter the max link capacity of a card, use ChangeSelfLinkMaxStaticEffect
 > * isInheritedEffect: True if the card should grant this effect as an inherit, false if it should only apply with it as the top card
 > * card: The card that's granting the effect
 > * condition: The condition under which the effect is gained. If it's unconditional, this argument should be null.
+
+# Add Appfusion condition by name
+
+To add simplistic appfusion conditions that simply check by name (which is every appfuse method as of EX10), use AddAppfuseMethodByName:
+
+    public static AddAppFusionConditionClass AddAppfuseMethodByName(
+        List<string> cardNames,
+        CardSource card,
+        int cost = 0,
+        string effectName = "App Fusion")
+
+> * cardNames: This is a list of the names of cards that can be used for the appfusion (for example, Mirrormon, Kabemon, and Copipemon for mienumon)
+> * card: The card granting the effect
+> * cost: The cost to appfuse, defaults to 0 as every currently-printed appfuse effect costs 0
+> * effectName: The name to put in the log, defaults to App Fusion.
+
+# Add Appfusion condition by condition
+
+To add more complex appfuse methods with more exotic conditions for the cards to meet, use AddAppfuseMethodByCondition:
+
+    public static AddAppFusionConditionClass AddAppfuseMethodByName(
+        List<Func<CardSource, bool>> cardConditions,
+        CardSource card,
+        int cost = 0,
+        string effectName = "App Fusion")
+
+> * cardConditions: This is a list of functions that describe the cards allowed to participate in the appfusion, that each take in a CardSource and evaluate its suitability for the appfusion
+> * card: The card granting the effect
+> * cost: The cost to appfuse, defaults to 0 as every currently-printed appfuse effect costs 0
+> * effectName: The name to put in the log, defaults to App Fusion.
+
+If this still isn't enough control, the definition of AddAppfuseMethodByCondition shows how to set up an AddAppfusionConditionClass from scratch, which'll allow for control over different requirements for the digimon vs the linked cards to it.
